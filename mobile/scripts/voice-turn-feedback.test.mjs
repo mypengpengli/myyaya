@@ -204,6 +204,26 @@ resolveReply("森林改图已提交。"); await flush(); await voice.stop();
 assert.deepEqual(commands.parseChineseRobotCommand("小丫小丫，往前走十厘米"), {kind:"move",direction:"forward",distanceCm:10});
 assert.deepEqual(commands.parseChineseRobotCommand("往前走1.5厘米"), {kind:"move",direction:"forward",distanceCm:1.5});
 assert.equal(commands.parseChineseRobotCommand("别往前走十厘米"), null);
+// Public commentary is audible during work; internal activity is silent and repeated
+// commentary/receipts across model steps and the final summary are not read again.
+await voice.start();emit("小丫小丫查资料并整理文件");await flush();
+const beforeActivity=spoken.length;
+report({kind:"activity",acceptFollowUp:false});await flush();
+assert.equal(spoken.length,beforeActivity);assert.equal(voice.getSnapshot().acceptingFollowUp,false);
+report({kind:"assistant",text:"我先核对资料，再整理文件。",message:20});await flush();
+assert.equal(spoken.at(-1),"我先核对资料，再整理文件。");
+report({kind:"assistant",text:"我先核对资料，再整理文件。",message:21});await flush();
+assert.equal(spoken.filter(s=>s==="我先核对资料，再整理文件。").length,1);
+report({kind:"stage",text:"文件已经上传。正在核对排版。"});await flush();
+report({kind:"assistant",text:"文件已经上传。",message:21});await flush();
+resolveReply("内容核对完成。文件已经上传。");await flush();
+assert.equal(spoken.filter(s=>s==="文件已经上传。").length,1);
+assert.equal(spoken.at(-1),"内容核对完成。");await voice.stop();
+const natural=[];const naturalChunker=new feedbackModule.PublicReplySentences(v=>natural.push(v.text));
+naturalChunker.start();naturalChunker.append("距离2.");assert.equal(natural.length,0);
+naturalChunker.append("5厘米。Next step. ");assert.deepEqual(natural,["距离2.5厘米。","Next step."]);
+naturalChunker.append("长".repeat(170));assert.equal(natural.length,2,"character counts cannot cut a word or sentence");
+naturalChunker.finish(true);assert.equal(natural.at(-1)," "+"长".repeat(170));
 const chunker = new feedbackModule.PublicReplySentences(v => sentences.push(v));
 chunker.start(); chunker.append("第一句"); assert.equal(sentences.length, 0); chunker.append("。第二句！");
 assert.deepEqual(sentences.map(v => v.text), ["第一句。", "第二句！"]);

@@ -188,8 +188,26 @@ const retryAgent = new CompanionAgent(config, createNewApiStream(config, async (
 } }], () => {});
 assert.equal(await retryAgent.reply("执行一次", new AbortController().signal, v => publicFeedback.push(v)), "已经完成。");
 assert.equal(retryRequests, 4); assert.equal(retryTools, 1); assert.equal(retryEvents.filter(v => v.stage === "retry").length, 2);
-assert.ok(publicFeedback.some(v => v.kind === "stage" && v.text === "正在拍照。"));
+assert.ok(publicFeedback.some(v => v.kind === "activity" && v.acceptFollowUp === false));
+assert.ok(!publicFeedback.some(v => v.kind === "stage" && v.text === "正在拍照。"));
 assert.ok(publicFeedback.some(v => v.kind === "assistant" && v.text === "已经完成。"));
+// Real Pi tool loop: the public sentence must be delivered before a slow tool finishes.
+let releaseSlowTool,notifySlowTool,commentaryRequests=0;
+const toolStarted=new Promise(resolve=>{notifySlowTool=resolve;}),commentary=[];
+const commentaryAgent=new CompanionAgent(config,createNewApiStream(config,async()=>{
+  if(++commentaryRequests===1)return sse([
+    choice({reasoning_content:"private hidden reasoning"}),
+    choice({content:"我先核对资料，再整理文件。"}),
+    choice({tool_calls:[{index:0,id:"slow",function:{name:"slow_lookup",arguments:"{}"}}]}),choice({},"tool_calls")]);
+  return sse([choice({content:"资料已核对，文件也整理好了。"}),choice({},"stop")]);
+}),[{name:"slow_lookup",label:"正在调用内部工具",description:"fixture",parameters:Type.Object({}),execute:async()=>{
+  notifySlowTool();await new Promise(resolve=>{releaseSlowTool=resolve;});return {content:[{type:"text",text:"实际核对完成"}],details:{}};
+}}],()=>{});
+const commentaryReply=commentaryAgent.reply("核对资料并整理",new AbortController().signal,v=>commentary.push(v));
+await toolStarted;
+assert.ok(commentary.some(v=>v.kind==="assistant" && v.text==="我先核对资料，再整理文件。"));
+assert.ok(!commentary.some(v=>"text" in v && /内部工具|hidden reasoning/.test(v.text)));
+releaseSlowTool();assert.equal(await commentaryReply,"资料已核对，文件也整理好了。");
 let partialRequests = 0;
 const partialAgent = new CompanionAgent(config, createNewApiStream(config, async () => { partialRequests++; return sse([choice({ content: "已读出的半句" })], true); }, undefined, { retryDelayMs: 0 }), [], () => {});
 await assert.rejects(partialAgent.reply("不能重读", new AbortController().signal), /中断/); assert.equal(partialRequests, 1);

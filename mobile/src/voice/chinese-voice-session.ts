@@ -1,5 +1,5 @@
 import { ChineseCommandGate, compactChinese, isChineseStop, splitChineseWake, parseChineseRobotCommand, type ChineseRobotCommand } from "./chinese-command";
-import { CONVERSATION_WINDOW_MS, type ConversationReporter } from "./conversation-feedback";
+import { CONVERSATION_WINDOW_MS, PublicReplySentences, type ConversationReporter } from "./conversation-feedback";
 import type { ViewerVoice } from "./viewer-voice";
 
 type RecognitionEvent = { sessionId: number; text: string; partial: boolean; rms16?: number; droppedChunks?: number; processingMs?: number; audioUri?: string; refined?:boolean };
@@ -398,6 +398,8 @@ export class ChineseVoiceSession {
     this.openWindow(); this.update({ phase: "thinking", acceptedText: text, partial: "", interim: "", notice: "已收到，正在处理" });
     let speechQueue = Promise.resolve(), streamed = "", message = -1, lastFeedbackAt = Date.now();
     const stages = new Set<string>();
+    const announced = new Map<string, number>();
+    const speechKey = (value: string) => value.normalize("NFKC").replace(/[\s`*_#]/gu, "").replace(/[。！？!?；;]+$/u, "");
     const say = (value: string, final = false, stillRelevant?: () => boolean) => {
       speechQueue = speechQueue.then(async () => {
         if (!current() || (stillRelevant && !stillRelevant())) return;
@@ -410,8 +412,21 @@ export class ChineseVoiceSession {
         if (current()) { this.speakingText = ""; this.update({ interim: "" }); }
       });
     };
+    const sayNewSentences = (text: string, final = false) => {
+      const sentences = new PublicReplySentences(value => {
+        if (value.kind !== "assistant") return;
+        const key = speechKey(value.text);
+        if (!announced.has(key)) { announced.set(key, -1); say(value.text, final); }
+      });
+      sentences.start(); sentences.append(text); sentences.finish(true);
+    };
     const feedback: ConversationReporter = (value) => {
       if (!current()) return;
+      if (value.kind === "activity") {
+        this.update({ acceptingFollowUp: value.acceptFollowUp });
+        if (value.acceptFollowUp) this.openWindow();
+        return;
+      }
       lastFeedbackAt = Date.now();
       if (value.kind === "stage" && value.acceptFollowUp !== undefined) {
         this.update({ acceptingFollowUp: value.acceptFollowUp });
@@ -419,8 +434,15 @@ export class ChineseVoiceSession {
       }
       if (value.kind === "assistant") {
         if (message !== value.message) { message = value.message; streamed = ""; }
-        streamed += value.text; say(value.text);
-      } else if (!stages.has(value.text)) { stages.add(value.text); say(value.text); }
+        streamed += value.text;
+        const key = speechKey(value.text), previousMessage = announced.get(key);
+        if (previousMessage === undefined || previousMessage === value.message) {
+          announced.set(key, value.message); say(value.text);
+        }
+      } else if (!stages.has(value.text)) {
+        stages.add(value.text);
+        sayNewSentences(value.text);
+      }
     };
     this.responseFeedback = feedback;
     let heartbeat: ReturnType<typeof setTimeout>;
@@ -449,7 +471,7 @@ export class ChineseVoiceSession {
         const prefix = streamed.trimStart();
         const spokenPrefix = [...stages, prefix].filter(item => item && reply.startsWith(item)).sort((a, b) => b.length - a.length)[0] ?? "";
         const remaining = reply.slice(spokenPrefix.length);
-        if (remaining.trim()) say(remaining, true);
+        sayNewSentences(remaining, true);
         await speechQueue;
         if (!current()) return;
         this.openWindow(); this.update({ phase: "listening", interim: "", notice: "我在听" });
