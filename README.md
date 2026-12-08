@@ -4,23 +4,13 @@
 
 基于 [My LOOI](https://github.com/razor79/my-looi) 开发，复用社区底座协议、动作与表情。手机端使用 TypeScript / React Native，硬件、相机和文件功能使用 Kotlin。
 
-## 下载
+## 下载与版本
 
-214预览包已发布：增加登记房间巡查、到点自动拍照并返回、带时间的见闻报告，以及重开App后的近期问答恢复。247项原生及完整CI通过；已知路线任务和未知位置附近补图分别处理，仍不代表自动探索全屋。范围与集中验收见[214说明](docs/INSPECTION-AND-MEMORY-214.md)。
+**[正式版下载](https://github.com/mypengpengli/myyaya/releases/latest)** · **[全部版本及预览包](https://github.com/mypengpengli/myyaya/releases)**
 
-213预览包已发布：区分待唤醒与实际对话收音，续聊窗口延长至60秒，加入即时回应、工具阶段和公开回答分句朗读，模型请求重试与拍照快捷入口；新增有范围的附近短巡游代码。241项原生及完整CI通过，尚未装机或实车验证，具体范围见[213说明](docs/VOICE-AND-NEARBY-PATROL-213.md)。
+当前源码版本为 **2.1.224**。源码、手机装机与正式Release分别核对，Git提交不代表已经发布APK。安装包的版本、SHA256和构建记录以对应Release附件为准。当前功能与待验证项见[项目进度](docs/STATUS.md)。
 
-**[下载 2.1.214 巡查见闻与记忆恢复预览](https://github.com/mypengpengli/myyaya/releases/tag/v2.1.214)** · **[2.1.210 局部绕障预览](https://github.com/mypengpengli/myyaya/releases/tag/v2.1.210)** · **[稳定版 APK](https://github.com/mypengpengli/myyaya/releases/latest)**
-
-211家庭导航集中验收包已发布：新增房间/门口命名、带领路线网络、地图编辑与禁行区、长路线自动衔接、语音控制和重开后的定位准备。237项原生单元测试和完整CI通过；跨房间尚未实车验收，本批按用户要求集中开发后一起测试。操作见[家庭导航与集中验收](docs/HOME-NAVIGATION-211.md)。
-
-复核发现的准备指令取消、模式互斥与恢复边界遗漏已在212修补，241项原生及完整CI通过，修订预览包已发布。当前“房间编辑”是命名点/通道/禁行区编辑，尚无自主全屋探索、自动分房和房间区域拆分/合并。范围与补齐方案见[六项复核](docs/HOME-NAVIGATION-AUDIT-212.md)。
-
-210预览版已在真实地板从罐前起点自主绕过可乐罐并到点停车，用户确认实际绕行正常。50厘米局部目标约30.3秒完成，视觉估计距目标5.69厘米，满足设定的6厘米容差。任务自动规划和连续更新速度，途中仍有短暂停等新观测；跨房间导航尚未完成。219项原生测试和完整CI通过，下载页面提供APK、SHA256和构建记录。稳定版保持177。
-
-210修复地面观测跨格时旧障碍残留，并补充具体规划失败原因；包含208已验证的暂停恢复修复。相关范围和限制见[206—210联调](docs/LOCAL-GOAL-FIELD-206-2026-11-12.md)、[连续控制方案与参考资料](docs/CONTINUOUS-NAVIGATION-204.md)和[203分段实测记录](docs/LOCAL-GOAL-FIELD-203-2026-11-11.md)。
-
-支持 Android 7.0 及以上 ARM64 手机，横屏使用。在小米 12 Pro / HyperOS 3 和 LOOI 上联调，具体安装包与校验文件以 Release 页面为准。当前稳定发布版本为 **2.1.177**，改进扫描时的近处深度初始化，修复停稳后无法点选台面的流程；自主导航仍在开发。[实测记录](docs/PHONE-CHECK-2026-11-05.md)和[功能完成度](docs/FEATURE-COMPLETION-2026-10-28.md)列出已验证范围。
+支持Android 7.0及以上ARM64手机，横屏使用；主要在小米12 Pro / HyperOS 3和LOOI上联调。
 
 ## 开始使用
 
@@ -38,14 +28,14 @@
 | 中文陪伴对话 | 本地唤醒后，由手机内的 Pi Agent 调用模型与手机工具，表情显示当前状态 |
 | 技能学习 | “把刚才成功的做法总结成技能”，保存后按需自动复用，重开 App 保留；菜单可查看、启停和恢复版本 |
 | 底座动作 | 前后移动、左右转、抬头、低头、回正、点头、灯光等；短动作自动停止，“停止”无需唤醒 |
-| 拍照与观察 | “拍张照片”显示确认、重拍和取消；“看看眼前是什么”后台实拍并分析，默认不弹图 |
+| 拍照与观察 | “拍张照片”先显示取景，确认拍摄后再确认保存；可重拍或取消；“看看眼前是什么”后台实拍并分析，默认不弹图 |
 | 录像与作品 | 录像手动停止并保存；图片、视频和文档可重开、固定、关闭，视频支持暂停、重播与跳转 |
 | 图片与视频生成 | 后台生图、改图、文生及图生视频，可说“用 2K 生成九比十六竖版”“这张提高到两K”，指定图片分辨率与比例，保留版本与输入来源 |
 | 联网搜索 | 设置 Tavily Key 后调用搜索，回答依据实际返回的来源 |
 | Hermes 办公任务 | 显示真实进度、取回文件、完成通知、查询旧任务和沿原会话续办 |
 | Word / PPT 原文件 | 保留 DOCX / PPTX，可保存到手机或交给 WPS 打开编辑；不自动转 PDF |
 | 应用内更新 | 从自己的 GitHub Releases 检查、下载并校验新版，再由 Android 确认安装 |
-| 房间地图（研发） | 人工扫描、保存表面地图和命名地点，固定参照图辅助找回位置；点选地板或台面后查看局部障碍与候选区域，目前不自主行驶 |
+| 房间地图（研发） | 扫描、保存地图与地点、视觉/参照定位、路线和探索；局部绕障有实车证据，跨房间与全屋效果待集中验收 |
 
 图片默认显示 10 秒，可固定；视频正常播放结束后再倒计时 10 秒。多个结果依次展示，右下角显示“第 3/5 项 · 10 秒后展示下一项”，全部放完才回主表情；固定时暂停切换，右侧小表情保留。关闭或放完不会删除作品，之后仍能主动调出。App 内 Office 预览以内容为主，完整排版和编辑交给 WPS 等应用，编辑后可另存并重新导入。
 
@@ -53,39 +43,24 @@
 
 可以让小丫学会重复流程，例如先完成“找最近照片并固定”，再说“总结成照片回顾技能，以后这样做”。技能按 Pi 的目录与按需读取机制复用已有工具，左滑菜单 → **小丫的技能** 可查看和管理。它不会凭一份技能说明新增硬件能力；通用 MCP 邮箱等工具接入仍属于后续扩展，详见[技能说明](docs/SKILLS.md)。
 
-前后移动与左右转、抬头、回正已有用户现场确认；WPS Word 编辑另存、两页 PPT 显示、拍照重拍确认、后台视觉问答及录像播放已完成首轮真机验证。手机生图、三轮连续改图、修改版图生视频、播放结束后倒计时和重开后查询旧任务已通过；手机 AI 连续搜索并派单，取回 DOCX/PPTX 原文件也已通过。164 修复了 AI 打开图片后尚未固定就被倒计时关闭的问题，并让改图先保存结果地址再独立下载。模型和网络仍可能间歇失败，旧的未知请求不会自动重新提交。GitHub 附件下载需要可用网络，用户将配置手机代理后再验证应用内下载与安装。
-
 ## 连接 Hermes
 
 在设置中填写自己的 HTTPS 服务地址与独立 API Token。服务器使用 Runs API 和 SSE；APK 保存 run_id 和幂等键，恢复前台后继续查询，不重复提交同一次请求。
 
 服务器返回办公文件需要配置[文件桥](server/README.md)，APK 校验后存入作品库。旧任务和会话可以查询，用户明确要求继续处理时才创建续办记录。详见 [Hermes 接入](docs/HERMES-INTEGRATION.md)。
 
-## 更新与后续开发
+## 更新与开发
 
-菜单 → 设置 → 更新 → 检查更新，发现新版后下载并确认安装。首次可能需要允许小丫“安装未知应用”。相同包名和签名可覆盖升级，通常保留配置、任务和作品；不提供静默安装。
+菜单 → 设置 → 更新 → 检查更新，下载后由Android确认安装。相同包名和签名可覆盖升级；密钥、签名私钥和构建缓存不放进公开仓库。具体方法见[更新说明](docs/UPDATES.md)和[构建文档](mobile/BUILDING.md)。
 
-目前尚未完成全部原始需求。已带领路线的跨房间导航进入211集中验收，实际可靠性待测；认人、身形身份、声源定位、跟随及指定微信联系人或邮箱自动发送仍待后续开发。现有的人脸检测和注视不代表具备这些能力，当前不以更换音色为重点。
-
-房间地图优先利用手机的后摄、ARCore定位与深度，不先购买雷达。可以人工带领扫描、保存地图和地点；登记固定参照图后辅助恢复位置。未设参照图的旧地图只能查看，不能直接沿用旧坐标。Google Play Services for AR需单独安装。见[地图使用](docs/ROOM-MAPS.md)与[导航方案](docs/PHONE-FIRST-NAVIGATION.md)。
-
-关于“候选为0是否完全不能走”：候选是整车圆盘地面覆盖诊断，不是小步导航或可达路径。181把地面支持、近期空地、障碍和未知分开记录，按带朝向的矩形检查直行和转弯；地图中可点选目标，预览已知空地路线或可达边界。近处车身盲区仍须核对，不能靠把未知涂成空地开始行驶。见[候选原因审计](docs/NAVIGATION-CANDIDATE-AUDIT-2026-11-06.md)与[增量导航方案](docs/INCREMENTAL-NAVIGATION-PLAN.md)。
-
-174已验证现场拍摄参照图、原位及左移约20厘米后三次结束进程后恢复定位。稳定版177的ARCore近处地面覆盖仍有限；210预览版另外使用本机神经网络相对深度、实测镜头高度和地板光流，已完成局部绕罐，沿途仍检查新观测和车身扫掠。原ARCore诊断中的“候选为0”不代表210局部任务必须原地等待。原始问题见[底层深度诊断](docs/ARCORE-RUNTIME-DIAGNOSIS.md)，最新结果见[206—210联调](docs/LOCAL-GOAL-FIELD-206-2026-11-12.md)。
-
-导航按后摄观察方向倒车，实际安装偏移和最低姿态的8厘米镜头高度已接入。211增加家庭导航入口与“去客厅”等命名目标指令，需先带领并恢复地图位置，整条流程待集中实车验收；任意未知地点、自主探索全屋及到点后自动面对用户尚未完成。
+手机内嵌Pi处理对话和工具调用，导航优先使用手机后摄、ARCore、OpenCV与本地控制。地图恢复和姿态确认前不会发车，不能把局部绕罐结果当作全屋导航已通过。认人、跟随、声源定位、手机原生MCP和微信/邮件自动发送仍为后续范围。
 
 ## 开发文档
 
-- [继续开发与交接](docs/CONTINUE-DEVELOPMENT.md) · [构建方法](mobile/BUILDING.md)
-- [功能完成度](docs/FEATURE-COMPLETION-2026-10-28.md) · [本轮计划](docs/NEXT-DEVELOPMENT-2026-10-28.md)
-- [最新视觉验收](docs/PHONE-CHECK-2026-11-05.md) · [对话与媒体续测](docs/PHONE-CHECK-2026-10-29.md) · [当前进度](docs/STATUS.md)
-- [产品需求](docs/PRODUCT-REQUIREMENTS.md) · [架构](docs/ARCHITECTURE.md)
-- [技能学习与 MCP 边界](docs/SKILLS.md) · [生成比例与模型设置](docs/MEDIA-OPTIONS.md)
-- [社区能力](docs/COMMUNITY-CAPABILITIES.md) · [代码来源](docs/UPSTREAM.md) · [更新说明](docs/UPDATES.md)
+- [文档目录](docs/README.md) · [当前进度与验收边界](docs/STATUS.md)
+- [产品需求](docs/PRODUCT-REQUIREMENTS.md) · [当前架构](docs/ARCHITECTURE.md) · [继续开发](docs/CONTINUE-DEVELOPMENT.md)
+- [导航实现与集中验收](docs/NAVIGATION.md) · [地图操作](docs/ROOM-MAPS.md)
+- [技能学习](docs/SKILLS.md) · [MCP配置](docs/MCP-SETUP.md) · [模型连接排查](docs/MODEL-CONNECTION-DIAGNOSTICS.md)
+- [社区代码来源](docs/UPSTREAM.md) · [更新说明](docs/UPDATES.md)
 
-感谢 [razor79/my-looi](https://github.com/razor79/my-looi) 与 [GrinZero/super-looi](https://github.com/GrinZero/super-looi) 的开源工作。MIT 许可保留于 [mobile/LICENSE](mobile/LICENSE)，模型与依赖见[第三方声明](mobile/THIRD_PARTY_NOTICES.md)。
-
-MCP 目前接入服务器 Hermes：可在服务器终端用 `hermes mcp` 配置，或让服务器 Hermes 按具体 MCP 项目说明部署并完成账号授权。手机原生 MCP 连接入口尚未开发；见 [MCP 安装说明](docs/MCP-SETUP.md)。
-
-连接异常时可导出诊断日志，核对同一次请求的时间和请求号；手机等待超时不等于中转服务器已报错。169 补齐请求诊断与回复收尾，并保留已建立生成任务的回执，详见[连接排查](docs/MODEL-CONNECTION-DIAGNOSTICS.md)。
+感谢[razor79/my-looi](https://github.com/razor79/my-looi)与[GrinZero/super-looi](https://github.com/GrinZero/super-looi)的开源工作。MIT许可见[mobile/LICENSE](mobile/LICENSE)，模型与依赖见[第三方声明](mobile/THIRD_PARTY_NOTICES.md)。

@@ -4,7 +4,7 @@ The optional Android ARCore room-vision probe is a local Expo module under `modu
 
 ## myyaya Hermes integration APK on Windows
 
-The first implementation scope and device checks are in [APK iteration 1](../docs/APK-ITERATION-1.md).
+The first implementation scope and device checks are in [current status and validation limits](../docs/STATUS.md).
 Use JDK 17, Android platform/build-tools 36, NDK `27.1.12297006`, CMake `3.22.1`, Node 22+ and pnpm 10.34.5.
 Install the SDK from [Google's official tools](https://developer.android.com/studio) and JDK from [Microsoft OpenJDK](https://learn.microsoft.com/java/openjdk/download).
 
@@ -24,7 +24,7 @@ The `hermes-integration` profile excludes unused RU/UK/EN Vosk assets and preven
 - Android SDK 36
 - Android build-tools 36.0.0
 
-The upstream Android application ID is `io.github.razor79.mylooi`. This fork's `app.config.js` overrides the final ID to `io.github.mypengpengli.myyaya`; verify the resolved Expo configuration before building. Fork-specific scope and acceptance criteria are in [the APK development plan](../docs/APK-DEVELOPMENT-PLAN.md).
+The upstream Android application ID is `io.github.razor79.mylooi`. This fork's `app.config.js` overrides the final ID to `io.github.mypengpengli.myyaya`; verify the resolved Expo configuration before building. Fork-specific scope and acceptance criteria are in [the current architecture](../docs/ARCHITECTURE.md).
 
 ## Install and validate
 

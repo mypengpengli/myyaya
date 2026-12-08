@@ -25,11 +25,11 @@ My LOOI 最初基于 [GrinZero/super-looi](https://github.com/GrinZero/super-loo
 - 使用 LF 保存源码，确保上游源码哈希与跨平台测试一致。
 - 根目录的项目文档、需求和连接检测脚本继续由 myyaya 维护。
 
-自己的新版已递增为 `2.1.152` / Android versionCode `152`，社区导入基线仍是 `2.1.151`。版本同时更新 package/app 配置与快照检查。`mobile/` 内部部分旧页面仍保留上游文案；新增控制和中文语音入口见[社区能力审查](COMMUNITY-CAPABILITIES.md)。
+自己的新版已递增为 `2.1.152` / Android versionCode `152`，社区导入基线仍是 `2.1.151`。版本同时更新 package/app 配置与快照检查。`mobile/` 内部部分旧页面仍保留上游文案；新增控制和中文语音入口见[社区代码来源](UPSTREAM.md)。
 
 ## 后续开发
 
-Hermes 文字任务已接入，底座中文控制和无需 OpenAI 的中文离线语音已另行接线。原有 Realtime 保留为兼容源码；NewAPI 连续对话、录像与视频生成仍待后续实现。自己的包名和在线更新配置通过 `app.config.js` 生效；永久签名与本机 Android 工具链已准备并完成第一版构建。
+当前已在手机内嵌Pi，接入中文对话、手机工具、媒体任务及Hermes。具体已验证范围见[当前进度](STATUS.md)，不再沿用首版APK的待开发清单。原有Realtime仍保留兼容源码。
 
 开发命令在 `mobile/` 目录执行：
 

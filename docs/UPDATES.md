@@ -8,15 +8,11 @@
 
 默认更新源为公开仓库 `mypengpengli/myyaya` 的最新正式 Release，不需要配置 GitHub Token。草稿版和预发布版不会进入这个更新通道。
 
-## 当前发布
+## 版本与安装包核对
 
-- 版本：`v2.1.152`，Android versionCode `152`，ARM64。
-- 安装包：`myyaya-2.1.152-arm64.apk`。
-- 包名：`io.github.mypengpengli.myyaya`。
-- APK SHA256：`5198523a5f0086442830b9a952814b7102c9de7dc67bbb41e829cb301059c0ef`。
-- 签名证书 SHA256：`9cbd68acd1dce6768a9f5be3756dbfc24444e1222980e51e26f57608521addce`。
+当前源码版本见 `mobile/app.json` 和 `mobile/package.json`；正式发布以GitHub Releases的最新正式版为准，源码提交和本地装机不自动成为Release。预览版需从全部Release中手动选择。
 
-发布附带 `.apk.sha256` 校验文件与 `.apk.build.json` 构建记录。APK 不包含服务 Token、发布签名私钥或 GitHub 管理凭据。
+核对安装包同页的 `.apk.sha256` 和 `.apk.build.json`，以及包名 `io.github.mypengpengli.myyaya`、版本号与签名。既有正式签名证书SHA256为 `9cbd68acd1dce6768a9f5be3756dbfc24444e1222980e51e26f57608521addce`；私钥不进仓库。
 
 ## 后续版本的发布约定
 
